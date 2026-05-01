@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كيف تحول شقتك إلى مصدر دخل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:    #0d2218;
+  --green:   #1a3a2a;
+  --gold:    #b8963e;
+  --gold-lt: #d4af5a;
+  --bg:      #f7f3ec;
+  --card:    #ede7db;
+  --text:    #2a2a2a;
+  --soft:    #4a4a4a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Cairo', Arial, sans-serif;
+  direction: rtl;
+  background: #bbb;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-size: 15px;
+}
+
+/* ─── PRINT BAR (screen only) ─── */
+.bar { display: none !important; }
+.bar_hidden {
+  background: var(--dark);
+  color: var(--gold-lt);
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+.bar button {
+  background: var(--gold);
+  color: var(--dark);
+  border: none;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ─── PAGES WRAPPER ─── */
+.book {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 30px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ─── PAGE ─── */
+.page {
+  background: var(--bg);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  page-break-after: always;
+  break-after: page;
+}
+
+/* ─── COVER PAGE ─── */
+.cover {
+  background: linear-gradient(155deg, var(--dark) 0%, var(--green) 55%, #1e4a30 100%);
+  padding: 60px 40px 80px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 500px;
+}
+.cover::after {
+  content:'';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(212,175,90,0.2);
+  pointer-events: none;
+}
+.cv-orn  { color:var(--gold); font-size:16px; letter-spacing:6px; margin-bottom:20px; opacity:.8; }
+.cv-ser  { font-size:11px; color:rgba(212,175,90,.6); letter-spacing:3px; margin-bottom:24px; }
+.cv-main { font-size:36px; font-weight:900; color:#fff; line-height:1.5; margin-bottom:10px; }
+.cv-main .hl { color:var(--gold-lt); display:block; font-size:46px; }
+.cv-sub  { font-size:15px; color:rgba(255,255,255,.7); margin-bottom:40px; line-height:2; }
+.cv-line { width:100px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 auto 32px; }
+.cv-badge {
+  display:inline-block;
+  background:rgba(184,150,62,.14);
+  border:1px solid rgba(212,175,90,.35);
+  border-radius:24px;
+  padding:8px 20px;
+  color:var(--gold-lt);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.cv-year { margin-top:40px; font-size:10px; color:rgba(255,255,255,.3); }
+
+/* ─── PAGE HEADER ─── */
+.ph {
+  background: linear-gradient(135deg, var(--dark), var(--green));
+  padding: 22px 32px 18px;
+  position: relative;
+}
+.ph::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold-lt),var(--gold),var(--gold-lt),transparent);
+}
+.ph .lbl { font-size:9px; color:var(--gold); letter-spacing:3px; font-weight:600; margin-bottom:5px; text-transform:uppercase; }
+.ph .ttl { font-size:22px; font-weight:900; color:#fff; line-height:1.5; }
+.ph .ttl .g { color:var(--gold-lt); }
+
+/* ─── PAGE BODY ─── */
+.pb {
+  padding: 28px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ─── PAGE FOOTER ─── */
+.pf {
+  background: var(--dark);
+  padding: 10px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+.pf .bn { font-size:9px; color:rgba(212,175,90,.55); }
+.pf .pn {
+  width:26px; height:26px;
+  background:var(--gold); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:900; color:var(--dark);
+}
+
+/* ─── TYPOGRAPHY ─── */
+.bp { font-size:14px; line-height:2.2; color:var(--soft); text-align:justify; }
+.bp strong { color:var(--green); font-weight:700; }
+
+.sh {
+  font-size:16px; font-weight:700; color:var(--dark);
+  padding-bottom:6px;
+  border-bottom:2px solid var(--gold);
+  display:inline-block;
+}
+
+.dv { text-align:center; color:var(--gold); letter-spacing:8px; opacity:.6; font-size:11px; }
+
+/* ─── SCENE BOX ─── */
+.scene {
+  background:var(--card);
+  border-right:5px solid var(--green);
+  border-radius:0 8px 8px 0;
+  padding:18px 20px;
+}
+.scene .slbl { font-size:9px; color:var(--gold); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+.scene .stxt { font-size:14px; line-height:2.2; color:var(--soft); }
+.scene .stxt strong { color:var(--green); font-weight:700; }
+
+/* ─── BIG NUMBER ─── */
+.bignum {
+  background:linear-gradient(135deg,var(--dark),#0a1a10);
+  border-radius:10px; padding:20px 28px; text-align:center;
+}
+.bignum .amt { font-size:42px; font-weight:900; color:var(--gold-lt); display:block; line-height:1.1; }
+.bignum .dsc { font-size:12px; color:rgba(180,220,195,.85); margin-top:6px; line-height:1.9; }
+
+/* ─── BULLET LIST ─── */
+.blist { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.blist li {
+  font-size:14px; line-height:1.9; color:var(--soft);
+  display:flex; align-items:flex-start; gap:10px;
+  padding:8px 14px; background:var(--card); border-radius:5px;
+}
+.blist li::before { content:'◆'; color:var(--gold); font-size:8px; margin-top:5px; flex-shrink:0; }
+
+/* ─── CLOSE BOX ─── */
+.closebox {
+  background:linear-gradient(135deg,#fdf6e3,#fef9ec);
+  border:1.5px solid rgba(184,150,62,.25);
+  border-radius:10px; padding:20px 24px; text-align:center;
+}
+.closebox p { font-size:14px; line-height:2.1; color:var(--soft); margin-bottom:10px; }
+.closebox p strong { color:var(--dark); font-weight:700; }
+.closebox .tag { font-size:16px; font-weight:700; color:var(--green); line-height:2; }
+
+/* ─── TOC ─── */
+.tp { }
+.tp-head {
+  background:linear-gradient(135deg,var(--dark),var(--green));
+  padding:10px 16px; border-radius:5px;
+  display:flex; align-items:center; gap:10px; margin-bottom:4px;
+}
+.tp-head .pn { font-size:9px; color:var(--gold-lt); font-weight:700; white-space:nowrap; flex-shrink:0; }
+.tp-head .pt { font-size:13px; font-weight:700; color:#fff; }
+.tp-sub { font-size:10px; color:var(--soft); font-style:italic; padding:2px 14px 5px; }
+.tp-row {
+  display:flex; align-items:baseline; gap:6px;
+  padding:5px 10px; border-bottom:1px dotted rgba(26,58,42,.12);
+}
+.tp-row:last-child { border-bottom:none; }
+.tp-cn { font-size:10px; font-weight:700; color:var(--green); min-width:20px; text-align:center; flex-shrink:0; }
+.tp-ct { font-size:12px; color:var(--soft); flex:1; line-height:1.6; }
+.tp-dots { border-bottom:1.5px dotted var(--gold); opacity:.3; flex:1; min-width:14px; max-width:50px; }
+.tp-pg { font-size:11px; font-weight:700; color:var(--green); flex-shrink:0; }
+.tp-app .tp-head { background:linear-gradient(135deg,#4a3008,#7a5010); }
+
+/* ─── PRINT ─── */
+@media print {
+  .bar  { display:none !important; }
+  body  { background:white; font-size:12px; }
+  .book { padding:0; gap:0; max-width:100%; }
+  .page { box-shadow:none; width:100%; }
+  .pb   { padding-bottom:60px; }
+  @page { size:A5 portrait; margin:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span>افتح في Chrome ← اضغط Ctrl+P (أو القائمة → طباعة) ← حجم A5 ← هوامش: None ← Save as PDF</span>
+  <button onclick="window.print()">🖨️ طباعة / PDF</button>
+</div>
+
+<div class="book">
+
+<!-- ══════════ صفحة العنوان ══════════ -->
+<div class="page cover">
+  <div class="cv-orn">❧ ✦ ❧</div>
+  <div class="cv-ser">دليل المضيف العربي الناجح</div>
+  <div class="cv-main">
+    كيف تحول
+    <span class="hl">شقتك</span>
+    إلى مصدر دخل
+  </div>
+  <div class="cv-sub">على Airbnb و Booking — خطوة بخطوة</div>
+  <div class="cv-line"></div>
+  <div class="cv-badge">✦ &nbsp; + قوالب جاهزة بـ 3 لغات &nbsp; ✦</div><br>
+  <div class="cv-badge">✦ &nbsp; دليل عملي شامل من الصفر &nbsp; ✦</div>
+  <div class="cv-year">الطبعة الأولى — 2025</div>
+</div>
+
+
+<!-- ══════════ المقدمة — الجزء الأول ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ المقدمة</div>
+    <div class="ttl">شقتك نائمة... <span class="g">وأنت تستحق أكثر</span></div>
+  </div>
+  <div class="pb">
+    <div class="scene">
+      <div class="slbl">◈ تخيّل معي هذا المشهد</div>
+      <div class="stxt">
+        صباح الثلاثاء. أنت تشرب قهوتك، وفي نفس اللحظة — على بُعد آلاف الكيلومترات —
+        زوجان فرنسيان يحزمان حقائبهما استعداداً للسفر إلى مدينتك.
+        لقد حجزا شقة بالضبط مثل شقتك.
+        دفعا مقابلها <strong>80 دولاراً في الليلة</strong>. وسيمكثان أسبوعاً كاملاً.
+      </div>
+    </div>
+
+    <div class="bignum">
+      <span class="amt">560 دولاراً</span>
+      <div class="dsc">في أسبوع واحد... من شقة فارغة<br>وصاحبها يشرب قهوته في هدوء تام</div>
+    </div>
+
+    <p class="bp">
+      هذا ليس حلماً. هذا ما يحدث كل يوم لآلاف الأشخاص في مدن عربية تماماً مثل مدينتك.
+      الفرق الوحيد بينك وبينهم؟ أنهم <strong>قرأوا، تعلّموا، وبدأوا.</strong>
+    </p>
+    <p class="bp">
+      أما أنت... فقد فتحت هذا الكتاب. يعني أنك على بُعد خطوات قليلة من تغيير حقيقي —
+      يتطلب <strong>جهداً منظماً وخطوات واضحة</strong>، وهذا بالضبط ما ستجده هنا.
+    </p>
+
+    <div class="dv">— ◆ —</div>
+    <div class="sh">لماذا كُتب هذا الكتاب؟</div>
+    <p class="bp">
+      لأن الشقق في بلداننا العربية تنام. فارغة لأشهر، أو مؤجرة بأسعار بخسة لسنوات،
+      بينما السياح يبحثون في نفس المدينة عن مكان <strong>ويدفعون بالدولار.</strong>
+    </p>
+    <p class="bp">
+      رأيت أصحاباً يملكون شققاً في مدن سياحية ولا يعرفون أن شققهم <strong>تساوي ذهباً.</strong>
+      يخافون من الغرباء. يظنون أن Airbnb "للغربيين فقط".
+      يعتقدون أن الأمر معقد ويحتاج خبرة وتقنية.
+    </p>
+    <p class="bp">هذا الكتاب كُتب لهم. <strong>وكُتب لك.</strong></p>
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٥</div>
+  </div>
+</div>
+
+
+<!-- ══════════ المقدمة — الجزء الثاني ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ المقدمة — تابع</div>
+    <div class="ttl">ما الذي <span class="g">ستجده</span> بين هذه الصفحات؟</div>
+  </div>
+  <div class="pb">
+    <div class="sh">ستتعلم في هذا الكتاب</div>
+    <ul class="blist">
+      <li>كيف تُعدّ شقتك حتى تبدو كأنها فندق خمس نجوم بميزانية بسيطة</li>
+      <li>كيف تكتب إعلاناً يجذب الضيوف من كل أنحاء العالم</li>
+      <li>كيف تضبط السعر الذكي الذي يملأ تقويمك دون أن تخسر قرشاً واحداً</li>
+      <li>كيف تتعامل مع الضيوف بأسلوب يحوّلهم إلى سفراء يروّجون لك مجاناً</li>
+      <li>كيف تحوّل شقة واحدة إلى بداية نشاط حقيقي ودخل منتظم</li>
+    </ul>
+
+    <div class="dv">— ◆ —</div>
+
+    <div class="closebox">
+      <p>
+        <strong>لا تحتاج رأس مال كبيراً.</strong> لا تحتاج خبرة في الفنادق.
+        لا تحتاج أن تتكلم لغات. كل ما تحتاجه موجود بين يديك الآن —
+        شقة، وهاتف، وهذا الكتاب.
+      </p>
+      <p>
+        الآلاف من أصحاب الشقق في المغرب ومصر وتونس والإمارات بدأوا من الصفر تماماً.
+        بعضهم اليوم يدير 3 شقق ويعيش من هذا الدخل وحده.
+        رحلتهم بدأت بقرار بسيط — <strong>مثل القرار الذي اتخذته أنت.</strong>
+      </p>
+      <div class="tag">هيّا بنا. شقتك تنتظر.<br>وضيوفك في الطريق. 🚀</div>
+    </div>
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٦</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفهرس — الجزء الأول ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ محتويات الكتاب</div>
+    <div class="ttl">الفهرس <span class="g">الكامل</span></div>
+  </div>
+  <div class="pb" style="gap:12px">
+
+    <div class="tp">
+      <div class="tp-head"><span class="pn">الجزء الأول</span><span class="pt">أيقظ العقلية قبل الشقة</span></div>
+      <div class="tp-sub">"صاحب الشقة الذكي لا يؤجر... يستثمر"</div>
+      <div class="tp-row"><span class="tp-cn">١</span><span class="tp-ct">الفرق بين المؤجر التقليدي والمضيف الناجح</span><span class="tp-dots"></span><span class="tp-pg">١١</span></div>
+      <div class="tp-row"><span class="tp-cn">٣</span><span class="tp-ct">العوائق الشائعة وحلولها العملية</span><span class="tp-dots"></span><span class="tp-pg">٢٣</span></div>
+    </div>
+
+    <div class="tp">
+      <div class="tp-head"><span class="pn">الجزء الثاني</span><span class="pt">جهّز شقتك للنجوم الخمس</span></div>
+      <div class="tp-sub">"الضيف لا يدفع للمكان... يدفع للتجربة"</div>
+      <div class="tp-row"><span class="tp-cn">٤</span><span class="tp-ct">عيون الضيف — كيف ترى شقتك كما يراها الزائر الأول</span><span class="tp-dots"></span><span class="tp-pg">٣١</span></div>
+      <div class="tp-row"><span class="tp-cn">٥</span><span class="tp-ct">اللمسات البسيطة التي ترفع السعر 30%</span><span class="tp-dots"></span><span class="tp-pg">٣٧</span></div>
+      <div class="tp-row"><span class="tp-cn">٦</span><span class="tp-ct">التصوير الاحترافي بهاتفك — قبل وبعد</span><span class="tp-dots"></span><span class="tp-pg">٤٣</span></div>
+      <div class="tp-row"><span class="tp-cn">٧</span><span class="tp-ct">الأساسيات التي لا تقبل التفاوت — واي فاي، نظافة، أمان</span><span class="tp-dots"></span><span class="tp-pg">٤٩</span></div>
+    </div>
+
+    <div class="tp">
+      <div class="tp-head"><span class="pn">الجزء الثالث</span><span class="pt">أنشئ إعلانك المغناطيسي</span></div>
+      <div class="tp-sub">"العنوان الصحيح = الحجز الأول"</div>
+      <div class="tp-row"><span class="tp-cn">٨</span><span class="tp-ct">كيف تكتب عنواناً لا يُقاوَم</span><span class="tp-dots"></span><span class="tp-pg">٥٧</span></div>
+      <div class="tp-row"><span class="tp-cn">٩</span><span class="tp-ct">وصف الشقة بأسلوب يبيع لا يُخبر</span><span class="tp-dots"></span><span class="tp-pg">٦٣</span></div>
+      <div class="tp-row"><span class="tp-cn">١٠</span><span class="tp-ct">السعر الذكي — لا رخيصاً يُشكَّك فيه ولا غالياً يُهرب منه</span><span class="tp-dots"></span><span class="tp-pg">٦٩</span></div>
+      <div class="tp-row"><span class="tp-cn">١١</span><span class="tp-ct">إعدادات Airbnb و Booking خطوة بخطوة</span><span class="tp-dots"></span><span class="tp-pg">٧٥</span></div>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٧</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفهرس — الجزء الثاني ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ محتويات الكتاب — تابع</div>
+    <div class="ttl">الفهرس <span class="g">الكامل</span></div>
+  </div>
+  <div class="pb" style="gap:12px">
+
+    <div class="tp">
+      <div class="tp-head"><span class="pn">الجزء الرابع</span><span class="pt">استقطب الحجوزات وسيطر على التقييمات</span></div>
+      <div class="tp-sub">"التقييم الأول يصنع المضيف... والخامس يصنع الدخل"</div>
+      <div class="tp-row"><span class="tp-cn">١٢</span><span class="tp-ct">أسرار خوارزمية Airbnb — كيف تظهر في الصفحة الأولى</span><span class="tp-dots"></span><span class="tp-pg">٨٣</span></div>
+      <div class="tp-row"><span class="tp-cn">١٣</span><span class="tp-ct">استراتيجية الحجز الأول في أسبوعين</span><span class="tp-dots"></span><span class="tp-pg">٨٩</span></div>
+      <div class="tp-row"><span class="tp-cn">١٤</span><span class="tp-ct">فن التواصل مع الضيف — قوالب جاهزة بـ 3 لغات</span><span class="tp-dots"></span><span class="tp-pg">٩٥</span></div>
+      <div class="tp-row"><span class="tp-cn">١٥</span><span class="tp-ct">كيف تحصل على نجوم خمس... باستمرار</span><span class="tp-dots"></span><span class="tp-pg">١٠١</span></div>
+    </div>
+
+    <div class="tp">
+      <div class="tp-head"><span class="pn">الجزء الخامس</span><span class="pt">أدِر بذكاء وتوسّع بهدوء</span></div>
+      <div class="tp-sub">"من شقة واحدة إلى دخل منتظم"</div>
+      <div class="tp-row"><span class="tp-cn">١٦</span><span class="tp-ct">جدول المضيف الأسبوعي — ساعة واحدة يومياً تكفي</span><span class="tp-dots"></span><span class="tp-pg">١٠٩</span></div>
+      <div class="tp-row"><span class="tp-cn">١٧</span><span class="tp-ct">التعامل مع المشكلات — الضيف الصعب، الأضرار، الإلغاءات</span><span class="tp-dots"></span><span class="tp-pg">١١٥</span></div>
+      <div class="tp-row"><span class="tp-cn">١٨</span><span class="tp-ct">الجانب القانوني في بلدك — ما يجب أن تعرفه</span><span class="tp-dots"></span><span class="tp-pg">١٢١</span></div>
+      <div class="tp-row"><span class="tp-cn">١٩</span><span class="tp-ct">هل تتوسع؟ إدارة شقق الغير وبناء نشاط حقيقي</span><span class="tp-dots"></span><span class="tp-pg">١٢٧</span></div>
+    </div>
+
+    <div class="tp tp-app">
+      <div class="tp-head"><span class="pn">🎁</span><span class="pt">الخاتمة والملاحق العملية</span></div>
+      <div class="tp-row"><span class="tp-cn" style="color:var(--gold)">✦</span><span class="tp-ct">الخاتمة — الآن دورك، خطوات التنفيذ في 7 أيام</span><span class="tp-dots"></span><span class="tp-pg">١٣٥</span></div>
+      <div class="tp-row"><span class="tp-cn" style="color:var(--gold)">١</span><span class="tp-ct">ملحق — قائمة تجهيز الشقة الكاملة (Checklist)</span><span class="tp-dots"></span><span class="tp-pg">١٣٩</span></div>
+      <div class="tp-row"><span class="tp-cn" style="color:var(--gold)">٢</span><span class="tp-ct">ملحق — قوالب رسائل الترحيب وقواعد البيت</span><span class="tp-dots"></span><span class="tp-pg">١٤٣</span></div>
+      <div class="tp-row"><span class="tp-cn" style="color:var(--gold)">٣</span><span class="tp-ct">ملحق — جدول تتبع الدخل الشهري</span><span class="tp-dots"></span><span class="tp-pg">١٤٧</span></div>
+      <div class="tp-row"><span class="tp-cn" style="color:var(--gold)">٤</span><span class="tp-ct">ملحق — أسئلة الضيوف الشائعة وأفضل الإجابات</span><span class="tp-dots"></span><span class="tp-pg">١٤٩</span></div>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٨</div>
+  </div>
+
+<!-- ══════════ صفحة عنوان الجزء الأول ══════════ -->
+<div class="page" style="background:linear-gradient(155deg,var(--dark) 0%,var(--green) 60%,#1e4a30 100%);justify-content:center;align-items:center;text-align:center;padding:60px 40px;min-height:400px;position:relative;">
+  <div style="position:absolute;inset:16px;border:1px solid rgba(212,175,90,0.2);pointer-events:none;"></div>
+  <div style="color:var(--gold-lt);font-size:11px;letter-spacing:4px;margin-bottom:16px;opacity:.7;">الجزء الأول</div>
+  <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.5;margin-bottom:12px;">أيقظ العقلية<br><span style="color:var(--gold-lt);">قبل الشقة</span></div>
+  <div style="width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto;"></div>
+  <div style="font-size:15px;color:rgba(255,255,255,.65);font-style:italic;line-height:1.9;">"صاحب الشقة الذكي لا يؤجر...<br>يستثمر"</div>
+  <div style="position:absolute;bottom:32px;left:0;right:0;text-align:center;font-size:10px;color:rgba(255,255,255,.25);">فصول: ١ — ٢ — ٣</div>
+</div>
+
+
+<!-- ══════════ الفصل الأول ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الجزء الأول — الفصل الأول</div>
+    <div class="ttl">الفرق بين المؤجر التقليدي <span class="g">والمضيف الناجح</span></div>
+  </div>
+  <div class="pb">
+
+    <!-- كلمة سريعة -->
+    <div style="background:var(--card);border-right:4px solid var(--gold);border-radius:0 6px 6px 0;padding:14px 18px;">
+      <p class="bp" style="font-size:13px;color:var(--soft);">
+        بما أنك هنا — فأنت قررت بالفعل. هذا الفصل لن يقنعك بشيء.
+        سيعطيك <strong>الإطار العملي</strong> الذي تحتاجه قبل أن تبدأ أي خطوة.
+      </p>
+    </div>
+
+    <div class="dv">— ◆ —</div>
+
+    <!-- الفروق العملية -->
+    <div class="sh">٥ فروق عملية تغيّر طريقة عملك</div>
+
+    <div style="border-radius:8px;overflow:hidden;border:1.5px solid rgba(184,150,62,0.22);">
+      <div style="background:linear-gradient(135deg,var(--dark),var(--green));padding:9px 16px;display:flex;">
+        <div style="flex:1;font-size:12px;font-weight:700;color:rgba(255,255,255,.7);text-align:center;">المؤجر التقليدي</div>
+        <div style="width:1px;background:rgba(212,175,90,0.3);"></div>
+        <div style="flex:1;font-size:12px;font-weight:700;color:var(--gold-lt);text-align:center;">المضيف الناجح</div>
+      </div>
+      <div style="display:flex;background:var(--card);"><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--soft);text-align:center;border-left:1px solid rgba(184,150,62,0.12);">سعر ثابت طوال العام</div><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--green);font-weight:600;text-align:center;">سعر يرتفع مع الطلب والمواسم</div></div>
+      <div style="display:flex;background:#f0ece4;"><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--soft);text-align:center;border-left:1px solid rgba(184,150,62,0.12);">مستأجر واحد لأشهر</div><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--green);font-weight:600;text-align:center;">ضيوف متعددون — كل ليلة فرصة</div></div>
+      <div style="display:flex;background:var(--card);"><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--soft);text-align:center;border-left:1px solid rgba(184,150,62,0.12);">لا تحكم على مظهر الشقة</div><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--green);font-weight:600;text-align:center;">الصورة الأولى تبيع قبل الكلام</div></div>
+      <div style="display:flex;background:#f0ece4;"><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--soft);text-align:center;border-left:1px solid rgba(184,150,62,0.12);">التواصل عند المشكلة فقط</div><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--green);font-weight:600;text-align:center;">التواصل السريع يكسب التقييم</div></div>
+      <div style="display:flex;background:var(--card);"><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--soft);text-align:center;border-left:1px solid rgba(184,150,62,0.12);">الدخل يأتي آخر الشهر</div><div style="flex:1;padding:9px 14px;font-size:12.5px;color:var(--green);font-weight:600;text-align:center;">الدخل يأتي مع كل حجز</div></div>
+    </div>
+
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">١١</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل الأول — قائمة التحقق ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الفصل الأول — أداة عملية</div>
+    <div class="ttl">قائمة التحقق <span class="g">قبل الانطلاق</span></div>
+  </div>
+  <div class="pb">
+
+    <p class="bp">قبل أن تنتقل للفصل الثاني، تحقق من هذه النقاط. ضع ✓ أمام كل ما أنجزته:</p>
+
+    <!-- checklist -->
+    <div style="display:flex;flex-direction:column;gap:6px;">
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:8px 0 4px;">◈ تقييم الشقة</div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:1px;"></div>
+        <span style="font-size:13px;color:var(--soft);line-height:1.7;">تجوّلت في شقتي بعيون الضيف وسجّلت ما يحتاج تحسيناً</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:1px;"></div>
+        <span style="font-size:13px;color:var(--soft);line-height:1.7;">حددت نقطة التميز الرئيسية لشقتي</span>
+      </div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:8px 0 4px;">◈ دراسة المنافسين</div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:1px;"></div>
+        <span style="font-size:13px;color:var(--soft);line-height:1.7;">بحثت على Airbnb في مدينتي وراجعت أسعار المنافسين وتقييماتهم</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:1px;"></div>
+        <span style="font-size:13px;color:var(--soft);line-height:1.7;">لاحظت نقاط ضعف في إعلانات المنافسين يمكنني تجاوزها</span>
+      </div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:8px 0 4px;">◈ الوثائق والتحضيرات</div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:1px;"></div>
+        <span style="font-size:13px;color:var(--soft);line-height:1.7;">جهّزت صورة من بطاقة الهوية وما يثبت ملكية أو إيجار الشقة</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:1px;"></div>
+        <span style="font-size:13px;color:var(--soft);line-height:1.7;">عندي حساب بنكي أو PayPal أو Wise لاستلام المدفوعات</span>
+      </div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:8px 0 4px;">◈ الهدف والموعد</div>
+
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;margin-top:1px;"></div>
+        <span style="font-size:13px;color:var(--soft);line-height:1.7;">حددت تاريخاً محدداً لإطلاق إعلانك الأول: ........./........./.........</span>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,var(--dark),#0a1a10);border-radius:10px;padding:18px 22px;margin-top:4px;">
+      <p style="font-size:13px;line-height:2;color:rgba(255,255,255,0.8);">
+        ✓ جميع النقاط مكتملة؟ <strong style="color:var(--gold-lt);">انتقل للفصل الثاني.</strong>
+      </p>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">١٢</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل الثالث ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الجزء الأول — الفصل الثالث</div>
+    <div class="ttl">العوائق الشائعة <span class="g">وحلولها العملية</span></div>
+  </div>
+  <div class="pb">
+
+    <!-- عائق ١ -->
+    <div style="border-radius:8px;overflow:hidden;margin-bottom:4px;">
+      <div style="background:linear-gradient(135deg,var(--dark),var(--green));padding:10px 16px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:18px;">🔒</span>
+        <span style="font-size:13px;font-weight:700;color:#fff;">أخاف على شقتي من الغرباء</span>
+      </div>
+      <div style="background:var(--card);padding:12px 16px;">
+        <p class="bp" style="font-size:12.5px;">
+          كلا المنصتين تشترطان التحقق من هوية الضيف قبل الحجز. بإمكانك الاطلاع على تقييماته من مضيفين سابقين قبل القبول. كذلك يمكنك تفعيل خاصية <strong>طلب موافقة يدوية</strong> على كل حجز — أنت من يقرر من يدخل شقتك.
+        </p>
+      </div>
+    </div>
+
+    <!-- عائق ٢ -->
+    <div style="border-radius:8px;overflow:hidden;margin-bottom:4px;">
+      <div style="background:linear-gradient(135deg,var(--dark),var(--green));padding:10px 16px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:18px;">⏱️</span>
+        <span style="font-size:13px;font-weight:700;color:#fff;">ليس لدي وقت لإدارة الحجوزات</span>
+      </div>
+      <div style="background:var(--card);padding:12px 16px;">
+        <p class="bp" style="font-size:12.5px;">
+          الإدارة اليومية لا تتجاوز <strong>30 دقيقة</strong> عند الإعداد الصحيح. الرسائل الآلية للترحيب والتسجيل والمغادرة تُكتب مرة واحدة وتُرسل تلقائياً. الفصل السادس عشر يعطيك الجدول الكامل.
+        </p>
+      </div>
+    </div>
+
+    <!-- عائق ٣ -->
+    <div style="border-radius:8px;overflow:hidden;margin-bottom:4px;">
+      <div style="background:linear-gradient(135deg,var(--dark),var(--green));padding:10px 16px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:18px;">🌐</span>
+        <span style="font-size:13px;font-weight:700;color:#fff;">لا أتكلم الإنجليزية أو الفرنسية</span>
+      </div>
+      <div style="background:var(--card);padding:12px 16px;">
+        <p class="bp" style="font-size:12.5px;">
+          الفصل الرابع عشر يحتوي على <strong>قوالب جاهزة بالعربية والفرنسية والإنجليزية</strong> لكل رسالة تحتاجها: الترحيب، التعليمات، الرد على الأسئلة، وطلب التقييم. انسخ والصق.
+        </p>
+      </div>
+    </div>
+
+    <!-- عائق ٤ -->
+    <div style="border-radius:8px;overflow:hidden;margin-bottom:4px;">
+      <div style="background:linear-gradient(135deg,var(--dark),var(--green));padding:10px 16px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:18px;">🛋️</span>
+        <span style="font-size:13px;font-weight:700;color:#fff;">شقتي غير مجهزة بما يكفي</span>
+      </div>
+      <div style="background:var(--card);padding:12px 16px;">
+        <p class="bp" style="font-size:12.5px;">
+          الحد الأدنى للانطلاق بسيط: <strong>سرير نظيف، واي فاي يعمل، حمام لائق.</strong> الفصل السابع يحدد قائمة الأساسيات الإلزامية. ما زاد عن ذلك يرفع سعرك — لكنه ليس شرطاً للبداية.
+        </p>
+      </div>
+    </div>
+
+    <!-- عائق ٥ -->
+    <div style="border-radius:8px;overflow:hidden;">
+      <div style="background:linear-gradient(135deg,var(--dark),var(--green));padding:10px 16px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:18px;">📋</span>
+        <span style="font-size:13px;font-weight:700;color:#fff;">لا أعرف الجانب القانوني في بلدي</span>
+      </div>
+      <div style="background:var(--card);padding:12px 16px;">
+        <p class="bp" style="font-size:12.5px;">
+          الفصل الثامن عشر مخصص كاملاً لهذا. لكن القاعدة العامة: ابدأ بالتسجيل على المنصة أولاً — الغالبية العظمى من المضيفين في الدول العربية يعملون دون عوائق قانونية.
+        </p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٢٣</div>
+  </div>
+</div>
+
+
+<!-- ══════════ صفحة عنوان الجزء الثاني ══════════ -->
+<div class="page" style="background:linear-gradient(155deg,var(--dark) 0%,var(--green) 60%,#1e4a30 100%);justify-content:center;align-items:center;text-align:center;padding:60px 40px;min-height:400px;position:relative;">
+  <div style="position:absolute;inset:16px;border:1px solid rgba(212,175,90,0.2);pointer-events:none;"></div>
+  <div style="color:var(--gold-lt);font-size:11px;letter-spacing:4px;margin-bottom:16px;opacity:.7;">الجزء الثاني</div>
+  <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.5;margin-bottom:12px;">جهّز شقتك<br><span style="color:var(--gold-lt);">للنجوم الخمس</span></div>
+  <div style="width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto;"></div>
+  <div style="font-size:15px;color:rgba(255,255,255,.65);font-style:italic;line-height:1.9;">"الضيف لا يدفع للمكان...<br>يدفع للتجربة"</div>
+  <div style="position:absolute;bottom:32px;left:0;right:0;text-align:center;font-size:10px;color:rgba(255,255,255,.25);">فصول: ٤ — ٥ — ٦ — ٧</div>
+</div>
+
+
+<!-- ══════════ الفصل الرابع — صفحة ١ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الجزء الثاني — الفصل الرابع</div>
+    <div class="ttl">عيون الضيف — <span class="g">كيف ترى شقتك كما يراها الزائر الأول</span></div>
+  </div>
+  <div class="pb">
+
+    <p class="bp">الضيف يحكم على شقتك في <strong>أول 90 ثانية</strong> من دخوله. هذا الحكم يحدد تقييمه، وتقييمه يحدد حجوزاتك القادمة. الخطوة الأولى: تعلّم كيف تنظر لشقتك بعيون غريبة لا بعيون صاحبها.</p>
+
+    <div class="dv">— ◆ —</div>
+    <div class="sh">تمرين عملي — جولة الـ 5 دقائق</div>
+    <p class="bp">قبل أي شيء، افعل هذا الآن: قف أمام باب شقتك من الخارج، أغلق عينيك لحظة، ثم افتحهما وادخل كأنك ضيف قادم لأول مرة. سجّل أول 3 أشياء لفتت نظرك.</p>
+
+    <!-- المناطق الخمس -->
+    <div class="sh">المناطق الخمس التي يقيّمها الضيف فوراً</div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;">
+
+      <div style="display:flex;gap:14px;padding:12px 16px;background:var(--card);border-radius:8px;align-items:flex-start;">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:11px;font-weight:900;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">١</div>
+        <div>
+          <strong style="color:var(--dark);font-size:13px;display:block;margin-bottom:3px;">المدخل والباب الخارجي</strong>
+          <span style="font-size:12.5px;color:var(--soft);line-height:1.8;">أول انطباع حرفي. باب نظيف وممر مرتب = ضيف مطمئن. تأكد من الإضاءة ليلاً.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;padding:12px 16px;background:#f0ece4;border-radius:8px;align-items:flex-start;">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:11px;font-weight:900;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">٢</div>
+        <div>
+          <strong style="color:var(--dark);font-size:13px;display:block;margin-bottom:3px;">الرائحة عند الدخول</strong>
+          <span style="font-size:12.5px;color:var(--soft);line-height:1.8;">الرائحة تدخل الحكم اللاواعي قبل أي شيء. شقة تشم بشكل محايد أو خفيف = تقييم أعلى. تجنب روائح الطهي القوية ورائحة الإغلاق الطويل.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;padding:12px 16px;background:var(--card);border-radius:8px;align-items:flex-start;">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:11px;font-weight:900;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">٣</div>
+        <div>
+          <strong style="color:var(--dark);font-size:13px;display:block;margin-bottom:3px;">الإضاءة الطبيعية</strong>
+          <span style="font-size:12.5px;color:var(--soft);line-height:1.8;">افتح كل الستائر قبل وصول الضيف. الضوء الطبيعي يجعل أي شقة تبدو أكبر وأنظف وأكثر ترحيباً.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;padding:12px 16px;background:#f0ece4;border-radius:8px;align-items:flex-start;">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:11px;font-weight:900;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">٤</div>
+        <div>
+          <strong style="color:var(--dark);font-size:13px;display:block;margin-bottom:3px;">نظافة الحمام</strong>
+          <span style="font-size:12.5px;color:var(--soft);line-height:1.8;">الحمام هو المقياس الحقيقي للنظافة في ذهن الضيف. مرآة نظيفة، مناشف مطوية، وبلاط لامع = ثقة فورية.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;padding:12px 16px;background:var(--card);border-radius:8px;align-items:flex-start;">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:11px;font-weight:900;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">٥</div>
+        <div>
+          <strong style="color:var(--dark);font-size:13px;display:block;margin-bottom:3px;">السرير والغرفة الرئيسية</strong>
+          <span style="font-size:12.5px;color:var(--soft);line-height:1.8;">الوسائد المرتبة والغطاء المسوّى يعطيان إحساس الفندق. لا يحتاج غرفة فاخرة — يحتاج ترتيباً واضحاً ومقصوداً.</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٣١</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل الرابع — صفحة ٢ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الفصل الرابع — تابع</div>
+    <div class="ttl">قائمة فحص <span class="g">عيون الضيف</span></div>
+  </div>
+  <div class="pb">
+
+    <p class="bp">تجوّل في شقتك بهذه القائمة. ضع ✓ لما هو جاهز، وعلامة ✗ لما يحتاج معالجة:</p>
+
+    <div style="display:flex;flex-direction:column;gap:5px;">
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:6px 0 2px;">◈ الانطباع الأول</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">الباب الخارجي نظيف وخالٍ من الخدوش</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">لا توجد روائح غريبة أو كريهة</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">الإضاءة كافية في جميع الغرف</span></div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:6px 0 2px;">◈ غرفة النوم</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">السرير مرتب والأغطية نظيفة</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">وسائد كافية ونظيفة</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">لا توجد أغراض شخصية مرئية</span></div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:6px 0 2px;">◈ الحمام</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">المرآة نظيفة وخالية من البقع</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">مناشف جديدة ومطوية بشكل أنيق</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">صابون وشامبو جديد للضيف</span></div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;padding:6px 0 2px;">◈ المطبخ والصالون</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">الأسطح نظيفة وخالية من الأغراض</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">الأرضيات مكنوسة ومسحوبة</span></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--card);border-radius:6px;"><div style="width:22px;height:22px;border:2px solid var(--green);border-radius:4px;flex-shrink:0;"></div><span style="font-size:13px;color:var(--soft);">النوافذ نظيفة والستائر مرتبة</span></div>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٣٢</div>
+  </div>
+</div>
+
+
+<!-- ══════════ صفحة عنوان الجزء الثاني ══════════ -->
+<div class="page" style="background:linear-gradient(155deg,var(--dark) 0%,var(--green) 60%,#1e4a30 100%);justify-content:center;align-items:center;text-align:center;padding:60px 40px;min-height:400px;position:relative;">
+  <div style="position:absolute;inset:16px;border:1px solid rgba(212,175,90,0.2);pointer-events:none;"></div>
+  <div style="color:var(--gold-lt);font-size:11px;letter-spacing:4px;margin-bottom:16px;opacity:.7;">الجزء الثاني</div>
+  <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.5;margin-bottom:12px;">جهّز شقتك<br><span style="color:var(--gold-lt);">للنجوم الخمس</span></div>
+  <div style="width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto;"></div>
+  <div style="font-size:15px;color:rgba(255,255,255,.65);font-style:italic;line-height:1.9;">"الضيف لا يدفع للمكان...<br>يدفع للتجربة"</div>
+  <div style="position:absolute;bottom:32px;left:0;right:0;text-align:center;font-size:10px;color:rgba(255,255,255,.25);">فصول: ٤ — ٥ — ٦ — ٧</div>
+</div>
+
+
+<!-- ══════════ الفصل الرابع — صفحة ١ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الجزء الثاني — الفصل الرابع</div>
+    <div class="ttl">عيون الضيف — <span class="g">كيف ترى شقتك كما يراها الزائر الأول</span></div>
+  </div>
+  <div class="pb">
+
+    <p class="bp">قبل أي تجهيز أو تصوير — قف عند باب شقتك، أغمض عينيك لثانية، ثم افتحهما وادخل كأنك تدخلها لأول مرة في حياتك. <strong>هذا هو الضيف.</strong> ما الذي يراه؟</p>
+
+    <div class="sh">المناطق الست التي يحكم عليها الضيف فوراً</div>
+
+    <!-- zone list -->
+    <div style="display:flex;flex-direction:column;gap:6px;">
+
+      <div style="display:flex;gap:0;border-radius:7px;overflow:hidden;border:1px solid rgba(184,150,62,0.18);">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 16px;flex-shrink:0;">🚪</div>
+        <div style="padding:10px 14px;background:var(--card);flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">١ — المدخل والباب الخارجي</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">أول انطباع لا يُمحى. تأكد من نظافة المدخل، إضاءة كافية، وباب يُفتح بسهولة. رائحة الممر مهمة أيضاً.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0;border-radius:7px;overflow:hidden;border:1px solid rgba(184,150,62,0.18);">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 16px;flex-shrink:0;">🛋️</div>
+        <div style="padding:10px 14px;background:var(--card);flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">٢ — غرفة الجلوس</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">هل تشعر بالدفء والترحيب؟ تجنب الفوضى والأثاث الزائد. وسادتان أنيقتان تغيران كل شيء.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0;border-radius:7px;overflow:hidden;border:1px solid rgba(184,150,62,0.18);">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 16px;flex-shrink:0;">🛏️</div>
+        <div style="padding:10px 14px;background:var(--card);flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">٣ — غرفة النوم</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">السرير هو قلب الشقة. شراشف بيضاء نظيفة = نظافة فندقية. ستارة تحجب الضوء = نوم مريح = تقييم ممتاز.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0;border-radius:7px;overflow:hidden;border:1px solid rgba(184,150,62,0.18);">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 16px;flex-shrink:0;">🚿</div>
+        <div style="padding:10px 14px;background:var(--card);flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">٤ — الحمام</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">أكثر منطقة تُحدد التقييم. لا بقع على المرآة، لا شعر في المصرف، رائحة نظيفة. مناشف مطوية بأناقة = فندق.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0;border-radius:7px;overflow:hidden;border:1px solid rgba(184,150,62,0.18);">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 16px;flex-shrink:0;">🍳</div>
+        <div style="padding:10px 14px;background:var(--card);flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">٥ — المطبخ</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">يكفي أن يكون نظيفاً ومجهزاً بالأساسيات: غاز، ثلاجة، أواني كافية. لا حاجة لمطبخ فاخر.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0;border-radius:7px;overflow:hidden;border:1px solid rgba(184,150,62,0.18);">
+        <div style="background:var(--green);color:var(--gold-lt);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 16px;flex-shrink:0;">📶</div>
+        <div style="padding:10px 14px;background:var(--card);flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">٦ — الواي فاي</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">اختبره في كل غرفة قبل الإطلاق. ضعف الإنترنت = أول شكوى في التقييم دائماً. ضع كلمة المرور في مكان واضح.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٣١</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل الرابع — صفحة ٢ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الفصل الرابع — تابع</div>
+    <div class="ttl">ما يشمّه الضيف <span class="g">قبل أن يراه</span></div>
+  </div>
+  <div class="pb">
+
+    <div class="scene">
+      <div class="slbl">◈ حقيقة يتجاهلها كثيرون</div>
+      <div class="stxt">الرائحة هي أول شيء يدخل دماغ الضيف حين يفتح الباب — <strong>قبل أن تصله عيناه.</strong> شقة نظيفة بصرياً لكن ذات رائحة كريهة = تقييم سيئ مضمون. والعكس صحيح تماماً.</div>
+    </div>
+
+    <div class="sh">٤ خطوات للرائحة المثالية</div>
+    <ul class="blist">
+      <li><div><strong style="color:var(--dark);">١ — التهوية أولاً</strong><br>افتح جميع النوافذ لساعتين قبل وصول كل ضيف. الهواء الطازج أفضل من أي عطر.</div></li>
+      <li><div><strong style="color:var(--dark);">٢ — تجنب الروائح القوية</strong><br>البخور والعطور المكثفة قد تزعج بعض الضيوف. اختر رائحة خفيفة ومحايدة.</div></li>
+      <li><div><strong style="color:var(--dark);">٣ — المطبخ والحمام أولاً</strong><br>هذان المكانان مصدر 90% من روائح الشقق. تأكد من نظافتهما التامة قبل كل حجز.</div></li>
+      <li><div><strong style="color:var(--dark);">٤ — اجعل شخصاً آخر يدخل ويشمّ</strong><br>أنت اعتدت رائحة شقتك ولا تشعر بها. اطلب من شخص لم يزرها مؤخراً أن يعطيك رأيه الصادق.</div></li>
+    </ul>
+
+    <div class="dv">— ◆ —</div>
+
+    <div style="background:linear-gradient(135deg,var(--dark),#0a1a10);border-radius:10px;padding:20px 24px;">
+      <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:10px;">◈ خلاصة الفصل الرابع</div>
+      <p style="font-size:13.5px;line-height:2.1;color:rgba(255,255,255,0.82);">
+        لا تنظر إلى شقتك كصاحبها — انظر إليها كضيف يدفع. <strong style="color:var(--gold-lt);">كل تفصيلة صغيرة تُبنى عليها نجمة في تقييمك.</strong> في الفصل القادم ستعرف اللمسات البسيطة التي ترفع قيمة شقتك بدون ميزانية كبيرة.
+      </p>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٣٢</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل الخامس — صفحة ١ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الجزء الثاني — الفصل الخامس</div>
+    <div class="ttl">اللمسات البسيطة <span class="g">التي ترفع السعر 30%</span></div>
+  </div>
+  <div class="pb">
+
+    <p class="bp">الضيف لا يدفع أكثر لأن الشقة أكبر — يدفع أكثر لأنها <strong>تشعره بشيء.</strong> هذه اللمسات لا تكلف كثيراً لكنها تغير الانطباع كلياً.</p>
+
+    <div class="sh">غرفة النوم — ٤ لمسات بأقل من 200 درهم</div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🛏️</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">شراشف بيضاء ناصعة</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">البياض = نظافة في ذهن الضيف. استبدل الألوان والنقوش بشراشف بيضاء بسيطة — فوراً تبدو الشقة كفندق.</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🪟</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">ستارة تحجب الضوء</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">نوم مريح = تقييم ممتاز. الضيف الذي ينام جيداً يغفر كل شيء آخر.</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🌿</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">نبتة صغيرة أو لوحة بسيطة</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">عنصر واحد حي أو جمالي يجعل الصورة في الإعلان أكثر جذباً — والغرفة أكثر دفئاً.</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">💡</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">إضاءة دافئة جانبية</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">مصباح صغير على الطاولة الجانبية يغير جو الغرفة كلياً. الإضاءة الدافئة = راحة وهدوء.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sh">الحمام — ٣ لمسات فندقية</div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🧴</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">أدوات استحمام صغيرة</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">صابون، شامبو، وبلسم في زجاجات صغيرة — تماماً كالفنادق. التكلفة لا تتجاوز 10 دراهم للضيف وأثرها كبير جداً.</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🪥</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">مناشف مطوية بأناقة</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">طوِ المناشف مثل الفنادق — مثلثاً أو أسطوانة. نفس المنشفة لكن الطريقة تغير كل شيء.</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🪞</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">مرآة بدون بقع — دائماً</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">بقعة واحدة على المرآة تُشعر الضيف أن الحمام لم يُنظَّف. امسحها قبل كل حجز مباشرة.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٣٧</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل الخامس — صفحة ٢ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الفصل الخامس — تابع</div>
+    <div class="ttl">المدخل والمطبخ <span class="g">والتفاصيل التي تُباع</span></div>
+  </div>
+  <div class="pb">
+
+    <div class="sh">المدخل — أول انطباع لا يُمحى</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🚪</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">علّاقة للمعاطف والمفاتيح</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">يشعر الضيف بالترحيب فوراً حين يجد مكاناً لحاجاته. تكلفة: أقل من 30 درهماً.</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">📋</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">دليل الشقة المطبوع</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">ورقة واحدة بسيطة: كلمة الواي فاي، رقم الطوارئ، أفضل المطاعم القريبة. لمسة احترافية تُقلل استفسارات الضيف وترفع تقييمه.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sh">المطبخ — الأساسي يكفي</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">☕</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">قهوة وشاي وسكر</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">وضع هذه الثلاثة يُذكَر دائماً في التقييمات. التكلفة لا شيء والأثر كبير جداً.</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:var(--card);border-radius:6px;">
+        <span style="font-size:18px;flex-shrink:0;">🍳</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;">أواني أساسية نظيفة</div>
+          <p style="font-size:12px;color:var(--soft);line-height:1.8;">طنجرة، مقلاة، أكواب، وأطباق كافية. لا حاجة لمطبخ فاخر — الكفاية والنظافة تكفيان.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv">— ◆ —</div>
+
+    <div style="background:linear-gradient(135deg,var(--dark),#0a1a10);border-radius:10px;padding:20px 24px;">
+      <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:10px;">◈ خلاصة الفصل الخامس</div>
+      <p style="font-size:13.5px;line-height:2.1;color:rgba(255,255,255,0.82);">مجموع تكلفة كل هذه اللمسات لا يتجاوز <strong style="color:var(--gold-lt);">300 درهم.</strong> لكنها تُمكّنك من رفع سعرك الليلي بنسبة تصل إلى 30% — وتضمن لك تقييمات ممتازة تجلب حجوزات أكثر.</p>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٣٨</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل السادس — صفحة ١ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الجزء الثاني — الفصل السادس</div>
+    <div class="ttl">التصوير الاحترافي بهاتفك <span class="g">— قبل وبعد</span></div>
+  </div>
+  <div class="pb">
+
+    <p class="bp">الصورة الأولى في إعلانك هي ما يجعل الضيف يضغط أو يتجاوز. <strong>80% من قرار الحجز يُتخذ بناءً على الصور.</strong> لا تحتاج كاميرا احترافية — تحتاج أن تعرف كيف تستخدم ما في يدك.</p>
+
+    <div class="sh">قبل التصوير — ٦ خطوات إلزامية</div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:28px;height:28px;background:var(--green);color:var(--gold-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">١</div>
+        <p style="font-size:12.5px;color:var(--soft);line-height:1.7;">أزل كل الأشياء الشخصية — ملابس، أدوات مطبخ زائدة، أوراق، أدوية. الشقة يجب أن تبدو فارغة ونظيفة.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:28px;height:28px;background:var(--green);color:var(--gold-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">٢</div>
+        <p style="font-size:12.5px;color:var(--soft);line-height:1.7;">افتح جميع الستائر والنوافذ — الضوء الطبيعي هو أفضل مصور مجاني في العالم.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:28px;height:28px;background:var(--green);color:var(--gold-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">٣</div>
+        <p style="font-size:12.5px;color:var(--soft);line-height:1.7;">اشعل جميع الأنوار — حتى في النهار. الإضاءة الإضافية تملأ الظلال وتجعل الغرفة أكثر دفئاً.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:28px;height:28px;background:var(--green);color:var(--gold-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">٤</div>
+        <p style="font-size:12.5px;color:var(--soft);line-height:1.7;">رتّب الوسائد والشراشف بعناية — السرير المرتب يرفع جودة الصورة بشكل مذهل.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:28px;height:28px;background:var(--green);color:var(--gold-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">٥</div>
+        <p style="font-size:12.5px;color:var(--soft);line-height:1.7;">ضع لمسات ديكورية بسيطة — كوب قهوة على الطاولة، كتاب مفتوح، باقة صغيرة. تضيف حياة للصورة.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-radius:6px;">
+        <div style="width:28px;height:28px;background:var(--green);color:var(--gold-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">٦</div>
+        <p style="font-size:12.5px;color:var(--soft);line-height:1.7;">نظّف العدسة — بقعة صغيرة على عدسة هاتفك تجعل كل صورة ضبابية. امسحها بقماش ناعم.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٤٣</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل السادس — صفحة ٢ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الفصل السادس — تابع</div>
+    <div class="ttl">أثناء التصوير <span class="g">— التقنيات الصحيحة</span></div>
+  </div>
+  <div class="pb">
+
+    <div class="sh">كيف تمسك الهاتف وأين تقف</div>
+    <ul class="blist">
+      <li><div><strong style="color:var(--dark);">الارتفاع المثالي — خصرك لا عينيك</strong><br>صوّر من ارتفاع الخصر تقريباً (100-120 سم). التصوير من مستوى العين يجعل الغرفة تبدو أصغر.</div></li>
+      <li><div><strong style="color:var(--dark);">الزاوية — من الركن دائماً</strong><br>قف في ركن الغرفة وصوّر نحو الركن المقابل. هذا يُظهر أكبر مساحة ممكنة في صورة واحدة.</div></li>
+      <li><div><strong style="color:var(--dark);">الهاتف أفقي لا عمودي</strong><br>صور أفقية (landscape) دائماً للغرف. المنصات تعرضها بشكل أفضل وتبدو أكثر احترافية.</div></li>
+      <li><div><strong style="color:var(--dark);">وضع الشبكة (Grid)</strong><br>فعّل خطوط الشبكة في إعدادات الكاميرا. ضع الأفق على الخط الأوسط — صورة مستقيمة = صورة احترافية.</div></li>
+    </ul>
+
+    <div class="sh">الصور الإلزامية في كل إعلان</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <div style="background:var(--green);color:#fff;padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:600;">🛏️ غرفة النوم</div>
+      <div style="background:var(--green);color:#fff;padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:600;">🛁 الحمام</div>
+      <div style="background:var(--green);color:#fff;padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:600;">🍳 المطبخ</div>
+      <div style="background:var(--green);color:#fff;padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:600;">🛋️ غرفة الجلوس</div>
+      <div style="background:var(--gold);color:var(--dark);padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:600;">🚪 المدخل</div>
+      <div style="background:var(--gold);color:var(--dark);padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:600;">🌅 الإطلالة إن وُجدت</div>
+      <div style="background:var(--gold);color:var(--dark);padding:6px 12px;border-radius:20px;font-size:11.5px;font-weight:600;">🏢 مدخل البناية</div>
+    </div>
+
+    <div class="dv">— ◆ —</div>
+
+    <div style="background:linear-gradient(135deg,var(--dark),#0a1a10);border-radius:10px;padding:20px 24px;">
+      <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:10px;">◈ بعد التصوير — تحسين الصور مجاناً</div>
+      <p style="font-size:13px;line-height:2.1;color:rgba(255,255,255,0.82);">
+        استخدم تطبيق <strong style="color:var(--gold-lt);">Snapseed</strong> (مجاني) لتحسين الصور:
+        ارفع السطوع قليلاً ← ارفع التباين قليلاً ← ارفع الحدة قليلاً.
+        لا تبالغ — الهدف صورة طبيعية لكن أجمل، لا صورة مصطنعة.
+      </p>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٤٤</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل السابع — صفحة ١ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الجزء الثاني — الفصل السابع</div>
+    <div class="ttl">الأساسيات التي <span class="g">لا تقبل التفاوت</span></div>
+  </div>
+  <div class="pb">
+
+    <p class="bp">هناك أشياء يمكنك التساهل فيها — وأشياء لا يمكنك. هذا الفصل عن الثانية. <strong>أي خلل في هذه الأساسيات = شكوى مضمونة = تقييم سيئ.</strong> تحقق منها قبل كل حجز بدون استثناء.</p>
+
+    <div class="sh">١ — الواي فاي</div>
+    <div style="background:var(--card);border-radius:8px;padding:14px 18px;margin-bottom:4px;">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>اختبر السرعة في كل غرفة — استخدم تطبيق <strong>Speedtest</strong> وتأكد من وصول الإشارة لكل مكان</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>ضع اسم الشبكة وكلمة المرور في مكان مرئي — على الثلاجة أو بجانب التلفاز</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>إذا كانت الإشارة ضعيفة في غرفة النوم — استثمر في موسع نطاق (Repeater) بأقل من 150 درهم</li>
+      </ul>
+    </div>
+
+    <div class="sh">٢ — النظافة</div>
+    <div style="background:var(--card);border-radius:8px;padding:14px 18px;margin-bottom:4px;">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span><div>النظافة ليست اختيارية — هي <strong>الحد الأدنى غير القابل للتفاوض.</strong> ضيف واحد يجد شعرة في الحمام يكتب تقييماً سيئاً لن تمحوه</div></li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>ركّز على: الحمام، المطبخ، الأسطح، تحت السرير، وزوايا الغرف — أكثر الأماكن التي يتفقدها الضيف</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>غيّر الشراشف والمناشف بين كل ضيف وآخر — حتى لو بدت نظيفة</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>إذا لم يكن لديك وقت — خصص جزءاً بسيطاً من الدخل لعاملة تنظيف. يستحق تماماً</li>
+      </ul>
+    </div>
+
+    <div class="sh">٣ — الأمان</div>
+    <div style="background:var(--card);border-radius:8px;padding:14px 18px;">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>قفل الباب يعمل بشكل صحيح — اختبره قبل كل ضيف</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>لا أسلاك كهربائية مكشوفة أو مآخذ معطوبة — خطر حقيقي وشكوى مضمونة</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>رقم طوارئ مكتوب في مكان واضح — الصيانة، الإسعاف، الشرطة، ورقمك أنت</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٤٩</div>
+  </div>
+</div>
+
+
+<!-- ══════════ الفصل السابع — صفحة ٢ ══════════ -->
+<div class="page">
+  <div class="ph">
+    <div class="lbl">◆ الفصل السابع — تابع</div>
+    <div class="ttl">الكهرباء والماء والتكييف <span class="g">— لا عذر في التقصير</span></div>
+  </div>
+  <div class="pb">
+
+    <div class="sh">٤ — الكهرباء والإضاءة</div>
+    <div style="background:var(--card);border-radius:8px;padding:14px 18px;margin-bottom:4px;">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>تحقق من جميع المصابيح — استبدل المحروقة فوراً. مصباح محروق = إهمال في عيون الضيف</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>وفّر كافة مآخذ الكهرباء — الضيوف يشحنون هواتف وحواسيب. مآخذ غير كافية = شكوى</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>وصلة كهربائية إضافية على طاولة العمل أو بجانب السرير — تفصيلة صغيرة يذكرها الضيف في التقييم</li>
+      </ul>
+    </div>
+
+    <div class="sh">٥ — الماء الساخن</div>
+    <div style="background:var(--card);border-radius:8px;padding:14px 18px;margin-bottom:4px;">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>اختبر السخان قبل كل حجز — غياب الماء الساخن هو <strong>أكثر شكوى تتكرر في تقييمات Airbnb</strong></li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>اذكر في إعلانك صراحة "ماء ساخن على مدار الساعة" — إذا كان كذلك فعلاً</li>
+      </ul>
+    </div>
+
+    <div class="sh">٦ — التكييف والتدفئة</div>
+    <div style="background:var(--card);border-radius:8px;padding:14px 18px;margin-bottom:16px;">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>تكييف أو مكيف يعمل بشكل صحيح — حسب الفصل. ضيف حار أو بارد لن ينام ولن يعطيك تقييماً جيداً</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>نظّف فلاتر المكيف كل موسم — رائحة المكيف القديم شكوى متكررة</li>
+        <li style="font-size:12.5px;color:var(--soft);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0;">◆</span>اترك بطانية إضافية في الخزانة — لمسة بسيطة تُذكر دائماً في التقييمات الإيجابية</li>
+      </ul>
+    </div>
+
+    <div style="background:linear-gradient(135deg,var(--dark),#0a1a10);border-radius:10px;padding:20px 24px;">
+      <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:10px;">◈ خلاصة الفصل السابع</div>
+      <p style="font-size:13.5px;line-height:2.1;color:rgba(255,255,255,0.82);">
+        اللمسات الجمالية ترفع تقييمك من <strong style="color:var(--gold-lt);">4 نجوم إلى 5.</strong> لكن الأساسيات هي ما تمنعك من الحصول على نجمة واحدة. افحصها قبل كل ضيف — بدون استثناء.
+      </p>
+    </div>
+
+  </div>
+  <div class="pf">
+    <div class="bn">كيف تحول شقتك إلى مصدر دخل على Airbnb و Booking</div>
+    <div class="pn">٥٠</div>
+  </div>
+</div>
+
+</div><!-- end .book -->
+</body>
+</html>
